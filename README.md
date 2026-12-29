@@ -2,7 +2,7 @@
 
 ![hero demo](demo.gif)
 
-Hero demo rendered with vhs (demo.tape); transcript and raw outputs in transcript.md and samples/.
+Hero demo rendered with vhs from demo.tape; measured transcript and raw outputs in transcript.md and samples/.
 
 Launch pack for [Cheti](https://github.com/Linky-Link-Linky/Cheti).
 
