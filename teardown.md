@@ -1,0 +1,33 @@
+# Teardown
+
+Vendor pages below were fetched on 2026-12-29. A cell is marked
+**unverified** when the fetched page does not support the claim.
+Cheti statements cite a file in this repo or a test or doc in the main
+repo.
+
+Cheti seals one receipt over review, provenance, and admission
+([Cheti `docs/packet/01-architecture.md`](https://github.com/Linky-Link-Linky/Cheti/blob/master/docs/packet/01-architecture.md);
+measured run: [transcript.md](transcript.md)).
+The rows below record what each other tool's current docs say it binds.
+
+| Tool | What the fetched docs say it binds | What those pages do not document as one concatenated admission receipt | Cheti side |
+| --- | --- | --- | --- |
+| SLSA v1.2 Source Track | Source revision process: version control, history and source provenance, technical controls, and at L4 two-party review of protected-branch changes. Consumers verify Source VSAs and optional source provenance. Fetched: [source requirements](https://slsa.dev/spec/v1.2/source-requirements), [verifying source](https://slsa.dev/spec/v1.2/verifying-source). | Those two pages describe source revisions and attestations. They do not describe a Kubernetes admission receipt that also binds a cluster decision. Whether a given SCS deployment records review of *this* diff is **unverified** here; L4 requires two-party review, and L2 provenance may include actors. | Receipt hop 1 is the review event digest, tree digest, and M-of-N hashes; hop 3 is admission ([Cheti `docs/packet/01-architecture.md`](https://github.com/Linky-Link-Linky/Cheti/blob/master/docs/packet/01-architecture.md)). Demo tree tamper fails `TREE_MISMATCH` ([transcript.md](transcript.md); [Cheti `tests/test_cheti.py` `test_hop_substitution`](https://github.com/Linky-Link-Linky/Cheti/blob/master/tests/test_cheti.py)). |
+| gitsign | Keyless Git commit and tag signing with a GitHub / OIDC identity. Fetched: [gitsign README](https://github.com/sigstore/gitsign/blob/main/README.md). | The README documents commit and tag signing. It does not document binding an artifact digest or cluster admission. | Cheti receipts carry `artifact_digest` and admission fields ([samples/hero/receipt.json](samples/hero/receipt.json); [Cheti `src/cheti/chain.py`](https://github.com/Linky-Link-Linky/Cheti/blob/master/src/cheti/chain.py)). |
+| GitHub environments | A job that references an environment must pass deployment protection rules (required reviewers, wait timer, branch/tag rules, custom rules) before running or accessing environment secrets. GitHub also records deployment objects. Fetched: [managing environments](https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments), [deployments and environments](https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments). | Those pages describe Actions job gates and GitHub deployment records. They do not document a receipt that a second cluster can verify offline with only the receipt and an epoch file. | Offline verify uses a caller-supplied epoch file ([transcript.md](transcript.md); [Cheti `docs/SURFACES.md`](https://github.com/Linky-Link-Linky/Cheti/blob/master/docs/SURFACES.md)). |
+| Argo CD | Declarative GitOps CD: Git is the source of truth for desired application state; the controller compares live state to that Git target. Latest stable release listed on 2026-12-29: v3.6.7 (2026-12-15). Fetched: [Argo CD overview](https://argo-cd.readthedocs.io/en/stable/), [core concepts](https://argo-cd.readthedocs.io/en/release-3.6/core_concepts/), [releases](https://github.com/argoproj/argo-cd/releases). | The overview and core-concepts pages document desired Git state and sync. They do not document binding the review event that authorized the tree into an admission receipt. | The sample pack hashes a public `argocd-example-apps` checkout plus a local hotfix; Cheti did not read Argo CD's applied revision ([samples/argocd-example-apps/SOURCE.md](samples/argocd-example-apps/SOURCE.md); [Cheti `docs/prove-which-change-was-deployed-kubernetes-gitops.md`](https://github.com/Linky-Link-Linky/Cheti/blob/master/docs/prove-which-change-was-deployed-kubernetes-gitops.md)). |
+| Kyverno + cosign | Kyverno can verify image signatures and attestations with cosign attestors (`ImageValidatingPolicy`, and the older `verifyImages` rule). Cosign signs and verifies containers and other artifacts. Fetched: [Kyverno ImageValidatingPolicy](https://kyverno.io/docs/policy-types/image-validating-policy/), [Kyverno verifyImages overview](https://kyverno.io/docs/policy-types/cluster-policy/verify-images/), [cosign README](https://github.com/sigstore/cosign/blob/main/README.md). | Those pages document image signature and attestation checks. They do not document M-of-N human review of the source tree that produced the image. | Cheti review hop requires M-of-N distinct reviewer hashes ([Cheti `src/cheti/chain.py`](https://github.com/Linky-Link-Linky/Cheti/blob/master/src/cheti/chain.py); sample threshold in [samples/argocd-example-apps/bundle.json](samples/argocd-example-apps/bundle.json)). |
+| GUAC | A software supply-chain knowledge graph over artifacts, actors, and evidence, including ingested attestations. Fetched: [GUAC docs home](https://docs.guac.sh/), [ontology](https://docs.guac.sh/guac/guac-ontology/). | The ontology page describes a graph of evidence trees. It does not document a single concatenated, revocation-aware admission receipt. Whether a GUAC deployment could assemble one is **unverified**. | Cheti verify consults a signed epoch; revocation freshness is the cached epoch ([Cheti `docs/LIMITATIONS.md`](https://github.com/Linky-Link-Linky/Cheti/blob/master/docs/LIMITATIONS.md); [Cheti `tests/test_cheti.py`](https://github.com/Linky-Link-Linky/Cheti/blob/master/tests/test_cheti.py) epoch cases). |
+
+## Notes from the same fetch
+
+- SLSA `https://slsa.dev/spec/v1.2/source` returned 404 on 2026-12-29. The Source Track text used here is `source-requirements` and `verifying-source`.
+- The main Cheti README table still says "Argo CD 3.5" ([Cheti `README.md`](https://github.com/Linky-Link-Linky/Cheti/blob/master/README.md)). This teardown uses v3.6.7 and the release-3.6 / stable docs fetched today.
+- Kyverno's current ImageValidatingPolicy page and the ClusterPolicy `verifyImages` overview were both reachable on 2026-12-29.
+
+## What this pack measured
+
+The hero run sealed `examples/demo_bundle.json`, verified
+`valid_evaluation`, then failed `TREE_MISMATCH` after a `tree_digest`
+edit ([transcript.md](transcript.md)).
+The sample pack is [samples/argocd-example-apps/](samples/argocd-example-apps/).

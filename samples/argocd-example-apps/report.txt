@@ -1,0 +1,6 @@
+signing with dev default key
+TIER: evaluation (unlicensed deployment)
+WARNING: 1 receipts excluded from evidence pack.
+Reason: EVALUATION_TIER_RECEIPT.
+Upgrade to include these operations in auditor-grade evidence.
+ok included=0 excluded=1 failed=0 out=C:\WINDOWS\TEMP\cheti-artifacts-run\samples\evidence-pack.jsonl

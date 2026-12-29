@@ -1,0 +1,3 @@
+signing with dev default key
+TIER: evaluation (unlicensed deployment)
+ok verdict=valid_evaluation reason=EVALUATION_TIER_RECEIPT receipt_id=9ba2e49279844ad2f985a8940fc9d395c6f6a9080b1ab9a19a05c8d8d391e48f

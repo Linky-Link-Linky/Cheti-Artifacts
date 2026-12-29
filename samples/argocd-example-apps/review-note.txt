@@ -1,0 +1,1 @@
+demo review of local hotfix c56db7ce57b4fabfde3bc0c46464a82ca01abf80 on argocd-example-apps base 8088f4c0d970abb09e250248cc97e35623447cb5; reviewers demo-reviewer-a, demo-reviewer-b
