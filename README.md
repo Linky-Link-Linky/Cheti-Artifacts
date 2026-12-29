@@ -1,14 +1,17 @@
 # Cheti artifacts
 
+![Hero demo](demo.gif)
+
 Launch pack for [Cheti](https://github.com/Linky-Link-Linky/Cheti).
 
-The hero GIF is absent. `vhs` was not installed here, so `demo.gif` was
-not rendered ([VHS.md](VHS.md), [demo.tape](demo.tape)).
+The GIF above is a real `vhs demo.tape` render from 2026-12-29
+([demo.tape](demo.tape)). It shows the development-key warning, then
+`valid_evaluation`, then `FAIL TREE_MISMATCH` after `tree_digest` is edited.
 
 - [transcript.md](transcript.md) — measured CLI and curl run
 - [samples/](samples/) — hero files and the argocd-example-apps pack
 - [teardown.md](teardown.md) — comparison against vendor docs fetched 2026-12-29
-- [demo.tape](demo.tape) — 15s VHS script
+- [demo.tape](demo.tape) — VHS script
 
 The measured hero verify printed
 `ok verdict=valid_evaluation reason=EVALUATION_TIER_RECEIPT receipt_id=341edc48ff1eb69c13121a17486e30e3e2be34e7eaa0245258f5e0c8839b985c`

@@ -1,11 +1,9 @@
 # VHS note
 
-`vhs` was not installed on this machine on 2026-12-29 (`Get-Command vhs` found nothing). `demo.tape` is the hero script. No GIF was generated, and none was fabricated.
-
-To render later, from a machine with `vhs` on `PATH`:
+`demo.gif` was rendered on 2026-12-29 with `vhs` 2.0.1 from [`demo.tape`](demo.tape).
+The recording used a clean Cheti checkout and the development default key.
+The last frame shows `valid_evaluation` and then `FAIL TREE_MISMATCH`.
 
 ```
 vhs demo.tape
 ```
-
-That command is expected to write `demo.gif`. Until then the measured CLI output lives in [`transcript.md`](transcript.md) and [`samples/hero/`](samples/hero/).
