@@ -1,9 +1,21 @@
-# VHS note
+# VHS
 
-`demo.gif` was rendered on 2026-12-29 with `vhs` 2.0.1 from [`demo.tape`](demo.tape).
-The recording used a clean Cheti checkout and the development default key.
-The last frame shows `valid_evaluation` and then `FAIL TREE_MISMATCH`.
+Windows install:
+
+```
+winget install Charmbracelet.VHS
+```
+
+or:
+
+```
+choco install vhs
+```
+
+Render:
 
 ```
 vhs demo.tape
 ```
+
+`demo.gif` is committed. Render date 2026-12-29.

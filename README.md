@@ -1,12 +1,10 @@
 # Cheti artifacts
 
-![Hero demo](demo.gif)
+![hero demo](demo.gif)
+
+Hero demo rendered with vhs (demo.tape); transcript and raw outputs in transcript.md and samples/.
 
 Launch pack for [Cheti](https://github.com/Linky-Link-Linky/Cheti).
-
-The GIF above is a real `vhs demo.tape` render from 2026-12-29
-([demo.tape](demo.tape)). It shows the development-key warning, then
-`valid_evaluation`, then `FAIL TREE_MISMATCH` after `tree_digest` is edited.
 
 - [transcript.md](transcript.md) — measured CLI and curl run
 - [samples/](samples/) — hero files and the argocd-example-apps pack
